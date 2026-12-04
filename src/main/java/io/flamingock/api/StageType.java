@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Flamingock (https://www.flamingock.io)
+ * Copyright 2026 Flamingock (https://www.flamingock.io)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,26 +16,15 @@
 package io.flamingock.api;
 
 public enum StageType {
-    DEFAULT,
-    LEGACY("legacy"),
-    SYSTEM("importer");
-
-    private final String alias;
-
-    StageType(String alias) {
-        this.alias = alias;
-    }
-
-    StageType() {
-        this.alias = null;
-    }
+    STANDARD,
+    RUN_ALWAYS;
 
     public static StageType from(String name) {
         if (name == null || name.isEmpty()) {
-            return DEFAULT;
+            return STANDARD;
         }
         for (StageType stageType : StageType.values()) {
-            if (name.equals(stageType.alias)) {
+            if (name.equals(stageType.name())) {
                 return stageType;
             }
         }
