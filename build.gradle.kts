@@ -19,7 +19,7 @@ repositories {
 }
 
 val templateApiVersion = "1.3.4"
-val generalUtilVersion = "1.5.3"
+val generalUtilVersion = "1.7.0"
 val jacksonVersion = "2.16.0"
 dependencies {
     api("io.flamingock:flamingock-general-util:$generalUtilVersion")
